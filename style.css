@@ -1,0 +1,118 @@
+@font-face{font-family:"Audiowide";font-weight:400;font-display:swap;src:url(fonts/audiowide-latin-400.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:400;font-display:swap;src:url(fonts/exo-2-latin-400.woff2) format("woff2")}
+@font-face{font-family:"Exo 2";font-weight:700;font-display:swap;src:url(fonts/exo-2-latin-700.woff2) format("woff2")}
+@font-face{font-family:"Caveat";font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(fonts/jetbrains-mono-latin-700.woff2) format("woff2")}
+:root{--void:#05061a;--panel:rgba(12,14,46,.9);--line:#343a7a;--fg:#f0f1ff;--mut:#a4a9da;--a:#7df9c2;--b:#ff8fb1;color-scheme:dark;
+  --head:"Exo 2",system-ui,sans-serif;--title:"Audiowide","Exo 2",sans-serif;--hand:"Caveat",cursive;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--void);color:var(--fg);font:400 15px/1.6 var(--head)}
+[hidden]{display:none!important}
+#space{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button,.btn{font:700 .78rem var(--mono);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.btn:hover{border-color:var(--a)}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+.fill,#go,#dock{background:var(--a);color:var(--void);border-color:var(--a)}
+header{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px;pointer-events:none}
+header>*{pointer-events:auto}
+.logo{display:block;letter-spacing:.08em}.logo span{color:var(--a)}
+small{font:400 .7rem var(--mono);color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+#list{position:fixed;z-index:3;top:62px;right:16px;display:grid;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+#list button{text-align:left}
+#list button.seen::after{content:" ✓";color:var(--a)}
+#radar{position:fixed;right:16px;bottom:16px;width:150px;height:150px;border-radius:50%;background:var(--panel);border:1px solid var(--line)}
+#dock{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);font-size:.9rem;padding:13px 22px;white-space:nowrap}
+#toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--b);border-radius:12px;padding:10px 16px;text-align:center}
+#help{position:fixed;left:16px;bottom:14px;max-width:46ch;font:400 .7rem var(--mono);color:var(--mut);pointer-events:none}
+#touch{display:none}
+.tag{font:700 .72rem var(--mono);color:var(--b)}
+.mono{font:400 .72rem var(--mono);color:var(--mut)}
+#intro{position:fixed;z-index:5;inset:0;overflow:auto;display:flex;padding:24px;background:radial-gradient(circle,rgba(5,6,26,.55),rgba(5,6,26,.93))}
+#intro>div{margin:auto;max-width:520px;text-align:center}
+h1{font-size:clamp(2.2rem,8vw,4rem);line-height:1.05;margin:10px 0 16px}
+#go{font-size:1rem;padding:14px 30px;margin:22px 0 18px}
+#zoom{position:fixed;z-index:6;inset:0;width:100%;height:100%;object-fit:contain;background:rgba(3,3,14,.95);padding:20px;cursor:zoom-out}
+#no3d{position:fixed;z-index:7;left:12px;right:12px;bottom:12px;background:var(--void);border:1px solid var(--b);border-radius:12px;padding:12px;font:400 .75rem var(--mono)}
+@media(pointer:coarse){
+  #touch{display:block}
+  #help,#intro .mono{display:none}
+  #stick{position:fixed;left:20px;bottom:24px;width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:rgba(12,14,46,.5);touch-action:none}
+  #stick i{position:absolute;left:35px;top:35px;width:48px;height:48px;border-radius:50%;background:var(--a);opacity:.85}
+  .tb{position:fixed;right:16px;bottom:24px;display:grid;gap:8px}
+  .tb button{width:56px;height:56px;padding:0;font-size:1.1rem;touch-action:none;user-select:none}
+  #radar{bottom:auto;top:108px;width:96px;height:96px}
+  #dock{bottom:180px}
+}
+
+/* ---------- font judul ---------- */
+h1,h2,.logo,#dock,#go{font-family:var(--title);font-weight:400}
+h1{background:linear-gradient(100deg,#fff 30%,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- panel planet ---------- */
+#panel{--c:#4a63e0;--hi:color-mix(in srgb,var(--c) 55%,#fff);position:fixed;z-index:4;top:12px;right:12px;bottom:12px;width:min(500px,calc(100% - 24px));overflow-y:auto;overflow-x:hidden;border-radius:24px;padding:0;
+  border:1px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 40px color-mix(in srgb,var(--c) 35%,transparent);
+  background:radial-gradient(circle at 20% 30%,#ffffff55 1px,transparent 1.5px) 0 0/97px 83px,radial-gradient(circle at 70% 60%,#ffffff33 1px,transparent 1.5px) 0 0/61px 71px,linear-gradient(170deg,color-mix(in srgb,var(--c) 22%,#090b24),#090b24 55%);
+  scrollbar-width:thin;scrollbar-color:var(--c) transparent}
+#close{position:sticky;z-index:2;top:12px;float:right;margin:12px 12px -60px 0;width:38px;height:38px;padding:0}
+#content{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:22px}
+#content>*{animation:rise .45s var(--d,0ms) both ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.hero{position:relative;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:14px;border-bottom:1px dashed color-mix(in srgb,var(--c) 60%,transparent)}
+.hero>*:not(.orbit){position:relative;text-shadow:0 2px 10px #090b24}
+#panel h2{font-size:1.75rem;line-height:1.2;margin:4px 0 0;color:#fff}
+.hero .note{font:700 1.6rem/1.2 var(--hand);color:var(--hi);transform:rotate(-2deg);margin:6px 0 0}
+.tag{color:var(--hi);letter-spacing:.1em}
+.orbit{position:absolute;top:0;right:44px;width:120px;height:120px}
+.orb{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 32% 28%,var(--hi),var(--c) 45%,#12102f);box-shadow:0 0 30px var(--c)}
+.orb.station{background:none;border:10px double var(--c)}
+.band{position:absolute;left:-8px;right:-8px;top:46px;height:30px;border:4px solid #ffd59a99;border-radius:50%;transform:rotate(-18deg)}
+.moon{position:absolute;inset:0;border:1px dashed #ffffff33;border-radius:50%;animation:spin 12s linear infinite}
+.moon::after{content:"";position:absolute;top:-5px;left:55px;width:11px;height:11px;border-radius:50%;background:var(--hi)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lead{font-size:1.02rem}
+#content p{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font:400 .68rem var(--mono);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 20%,transparent);border-radius:999px;padding:3px 10px}
+.card{position:relative;min-width:0;background:#ffffff0a;border:1px solid #ffffff1c;border-radius:16px;padding:14px;color:var(--fg);text-decoration:none}
+.card h3{font:700 1.08rem var(--head);letter-spacing:.02em}
+.card p,.card small{font-size:.85rem;color:var(--mut)}
+.pillar,.skill{display:flex;gap:14px;align-items:center}
+.pillar i{font:normal 1.3rem var(--head);width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 35%,transparent);color:#fff}
+.gauge{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#10122e 58%,transparent 60%),conic-gradient(var(--hi) calc(var(--v)*1%),#ffffff1c 0)}
+.gauge span{font:700 .8rem var(--mono)}
+.project{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.cover{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;cursor:zoom-in;background:#04040f}
+.cover.contain{object-fit:contain}
+.thumbs{display:flex;gap:6px;max-width:100%;overflow-x:auto}
+.thumbs button{flex:none;width:62px;height:42px;padding:2px;border-radius:8px}
+.thumbs button.on{border-color:var(--hi)}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:5px;display:block}
+.num{position:absolute;top:22px;left:22px;font:700 .75rem var(--mono);background:#090b24cc;border-radius:8px;padding:3px 8px;pointer-events:none}
+.mailbox{display:grid;gap:6px;justify-items:start;border-style:dashed;border-color:var(--hi)}
+.mailbox b{font:700 .95rem var(--mono);overflow-wrap:anywhere}
+.tile{display:grid;grid-template-columns:1fr auto;align-items:center}
+.tile small{grid-column:1}.tile b{grid-column:1;font-size:1.1rem}
+.tile i{grid-column:2;grid-row:1/3;font-style:normal;font-size:1.4rem;color:var(--hi)}
+a.card:hover{border-color:var(--hi);transform:translateX(4px)}
+.next{display:grid;text-align:right;border-radius:16px;padding:12px 16px;background:color-mix(in srgb,var(--c) 30%,transparent);border-color:var(--c)}
+.next small{font-family:var(--hand);font-size:1.05rem}
+.next b{font:400 1rem var(--title)}
+@media(prefers-reduced-motion:reduce){#content>*,.moon{animation:none}a.card:hover{transform:none}}
+
+/* ---------- bingkai fokus kamera ---------- */
+#focus{position:fixed;left:0;top:0;pointer-events:none;--f:#fff}
+#focus>div{position:absolute;inset:0;rotate:-8deg;animation:focus-in .55s cubic-bezier(.2,1.4,.4,1) both,sway 3.2s .55s ease-in-out infinite alternate}
+#focus i{position:absolute;width:clamp(18px,18%,46px);aspect-ratio:1;border:0 solid var(--f);filter:drop-shadow(0 0 6px #000a)}
+#focus i:nth-child(1){left:0;top:0;border-width:3px 0 0 3px}
+#focus i:nth-child(2){right:0;top:0;border-width:3px 3px 0 0}
+#focus i:nth-child(3){left:0;bottom:0;border-width:0 0 3px 3px}
+#focus i:nth-child(4){right:0;bottom:0;border-width:0 3px 3px 0}
+#focus b{position:absolute;left:0;top:calc(100% + 6px);white-space:nowrap;font:700 .7rem var(--mono);letter-spacing:.12em;color:var(--f);text-shadow:0 1px 6px #000}
+#focus.lock{--f:var(--a)}
+#focus.lock b::before{content:"● ";color:#ff5a6e;animation:blink 1s steps(2,start) infinite}
+@keyframes focus-in{from{opacity:0;scale:1.6;rotate:25deg}}
+@keyframes sway{to{rotate:-4deg;scale:1.03}}
+@keyframes blink{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#focus>div,#focus.lock b::before{animation:none}}
